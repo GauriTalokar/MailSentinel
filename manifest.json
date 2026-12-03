@@ -1,0 +1,38 @@
+
+{
+  "manifest_version": 3,
+  "name": "MailSentinel - Email Security",
+  "version": "3.0.0",
+  "description": "Gmail phishing detection with threat intelligence.",
+
+  "permissions": [
+    "storage"
+  ],
+
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "http://127.0.0.1:5000/*"
+  ],
+
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "js": [
+        "detector.js",
+        "scripts/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "MailSentinel"
+  }
+}

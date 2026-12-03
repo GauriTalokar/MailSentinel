@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailSentinel</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="logo">🛡️</div>
+            <div>
+                <h1>MailSentinel</h1>
+                <p>Email Threat Detection</p>
+            </div>
+        </header>
+
+        <div class="intro">
+            <h2>Analyze an Email</h2>
+            <p>Check your email for potential phishing indicators.</p>
+        </div>
+
+        <label for="emailText">Email Content</label>
+
+        <textarea
+            id="emailText"
+            placeholder="Paste your email subject and message here..."
+        ></textarea>
+
+        <button id="analyzeBtn">Analyze Email</button>
+
+        <button id="clearBtn" class="clear-btn">Clear</button>
+
+        <section id="result" class="result hidden" aria-live="polite">
+
+            <h2>Analysis Results</h2>
+
+            <div class="risk-container">
+                <p id="verdict"></p>
+                <h2 id="score"></h2>
+            </div>
+
+            <div class="progress-bg">
+                <div id="progressBar"></div>
+            </div>
+
+            <h3>Detection Reasons</h3>
+
+            <ul id="reasons"></ul>
+
+            <p class="disclaimer">
+                Results are based on predefined detection rules.
+                A low score does not guarantee that an email is safe.
+            </p>
+
+        </section>
+
+        <footer>
+            MailSentinel v1.0.0 | Cybersecurity Project
+        </footer>
+
+    </div>
+
+    <script src="detector.js"></script>
+    <script src="popup.js"></script>
+
+</body>
+</html>

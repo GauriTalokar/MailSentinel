@@ -1,0 +1,30 @@
+
+# Environment variables and API keys
+.env
+backend/.env
+*.env
+
+# Python virtual environments
+venv/
+backend/venv/
+phishguard_env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# IDE and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+
+# Additional environment files
+.env.*
+!.env.example
+
+# Additional virtual environments
+.venv/
+env/
